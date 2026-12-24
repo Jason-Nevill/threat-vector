@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threat Vector: how an attack moves, and where defenses stop it</title>
+<meta name="description" content="An interactive teaching diagram. Step through a simulated attack with network segmentation on or off and see what gets caught.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Threat Vector</h1>
+  <p>Step through a simulated attack. Turn network segmentation off and watch what changes.</p>
+</header>
+<main>
+  <section class="stage">
+    <canvas id="map" role="img" aria-label="Simulated network diagram showing an attacker moving from the public edge toward the data, and where the defenses catch or block it. Each step is described in text beside it."></canvas>
+    <p class="hint">Drag to turn, or use the arrow keys on the step buttons. Simulated for training. No live data and no real attack traffic.</p>
+  </section>
+  <section class="side">
+    <p id="technique"></p>
+    <h2 id="title"></h2>
+    <p id="what"></p>
+    <p id="result" aria-live="polite"></p>
+    <label><input id="segmentation" type="checkbox" checked> Network segmentation on</label>
+    <div class="buttons">
+      <button id="back">Back</button><button id="play" class="main">Play</button><button id="next">Next</button><button id="restart">Restart</button>
+    </div>
+    <ul>
+      <li><i style="background:#00d4ff"></i>normal traffic</li>
+      <li><i style="background:#ff5370"></i>simulated attacker and what they reached</li>
+      <li><i style="background:#ffc857"></i>monitoring and mirrored traffic</li>
+      <li><i style="background:#51e6a3"></i>a control that caught or blocked it</li>
+    </ul>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
