@@ -3,19 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Threat Vector: how an attack moves, and where defenses stop it</title>
-<meta name="description" content="An interactive teaching diagram. Step through a simulated attack with network segmentation on or off and see what gets caught.">
+<title>Vector Visualizer 4: segmented and flat networks under attack</title>
+<meta name="description" content="Interactive Network Orrery that morphs into a 3D spherical firewall view, compares segmented rings against a flat network, and maps Nmap XML scans locally in your browser.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Threat Vector</h1>
-  <p>Step through a simulated attack. Turn network segmentation off and watch what changes.</p>
+  <div>
+    <h1>Vector Visualizer <small>Version 4</small></h1>
+    <p>The Network Orrery: layered defense from public edge and Wi-Fi down to a hardened innermost core. Turn on Drag to Turn for the 3D spherical firewall view.</p>
+  </div>
 </header>
-<main>
+<section class="toolbar" aria-label="Orrery controls">
+  <div class="seg" role="group" aria-label="Topology mode">
+    <button id="mode-segmented" aria-pressed="true">Segmented</button>
+    <button id="mode-flat" aria-pressed="false">Flat Network</button>
+    <button id="mode-compare" aria-pressed="false">Compare</button>
+  </div>
+  <button id="turn3d" class="turn" aria-pressed="false">Drag to Turn · 3D Sphere</button>
+  <button id="maskSubnets" aria-pressed="true">Mask Subnets: ON</button>
+  <select id="scenario" aria-label="Scenario">
+    <option value="edge-to-core">Edge → Core Vault</option>
+    <option value="iot-pivot">IoT Camera Pivot</option>
+    <option value="wifi-rogue">Guest Wi-Fi Probe</option>
+  </select>
+  <button id="audio">Audio: Off</button>
+</section>
+<main class="board">
   <section class="stage">
-    <canvas id="map" role="img" aria-label="Simulated network diagram showing an attacker moving from the public edge toward the data, and where the defenses catch or block it. Each step is described in text beside it."></canvas>
-    <p class="hint">Drag to turn, or use the arrow keys on the step buttons. Simulated for training. No live data and no real attack traffic.</p>
+    <canvas id="map" role="img" aria-label="Interactive Network Orrery showing concentric rings, firewall shells and attack replay. Each step is described in text beside it."></canvas>
+    <p id="inspector" class="hint">Click any node in the orrery to inspect it.</p>
   </section>
   <section class="side">
     <p id="technique"></p>
@@ -26,11 +43,21 @@
     <div class="buttons">
       <button id="back">Back</button><button id="play" class="main">Play</button><button id="next">Next</button><button id="restart">Restart</button>
     </div>
+    <div class="mapper">
+      <h3>Map your network (local Nmap XML)</h3>
+      <p class="small">Parsed strictly in your browser — nothing is uploaded.</p>
+      <input id="scanFile" type="file" accept=".xml,.json,application/xml,application/json">
+      <div class="buttons">
+        <button id="sampleSeg">Sample Segmented</button>
+        <button id="sampleFlat">Sample Flat</button>
+      </div>
+      <p id="importStatus" class="small" aria-live="polite"></p>
+    </div>
     <ul>
-      <li><i style="background:#00d4ff"></i>normal traffic</li>
-      <li><i style="background:#ff5370"></i>simulated attacker and what they reached</li>
-      <li><i style="background:#ffc857"></i>monitoring and mirrored traffic</li>
-      <li><i style="background:#51e6a3"></i>a control that caught or blocked it</li>
+      <li><i style="background:#38bdf8"></i>normal traffic</li>
+      <li><i style="background:#ff5370"></i>attack path & blast radius</li>
+      <li><i style="background:#fbbf24"></i>mirrored telemetry</li>
+      <li><i style="background:#34d399"></i>firewall shell / alert</li>
     </ul>
   </section>
 </main>
